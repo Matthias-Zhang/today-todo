@@ -49,15 +49,7 @@ jobs:
 
   build-mac:
     needs: create-release
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-14
-            arch: arm64
-          - os: macos-14
-            arch: x64
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
@@ -68,9 +60,11 @@ jobs:
       - name: Install dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund
-      - name: Build macOS DMG
+      - name: Build macOS DMG (ARM64 + x64)
         working-directory: desktop
-        run: npx electron-builder --mac --${{ matrix.arch }}
+        run: |
+          npx electron-builder --mac --arm64
+          npx electron-builder --mac --x64
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
         with:
