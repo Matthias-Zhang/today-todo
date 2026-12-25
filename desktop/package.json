@@ -30,20 +30,17 @@
       "setup-page.cjs"
     ],
     "asar": true,
+    "npmRebuild": false,
     "mac": {
       "category": "public.app-category.productivity",
-      "target": [
-        { "target": "dmg", "arch": ["arm64"] },
-        { "target": "zip", "arch": ["arm64"] }
-      ],
+      "target": ["dmg", "zip"],
       "artifactName": "TodayTodo-${version}-mac-${arch}.${ext}",
       "hardenedRuntime": true,
       "gatekeeperAssess": false
     },
     "win": {
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        { "target": "nsis", "arch": ["x64"] }
       ],
       "artifactName": "TodayTodo-${version}-win-${arch}.${ext}"
     },
