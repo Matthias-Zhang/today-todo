@@ -311,9 +311,12 @@
     }
     const btn = $('wechat-login-btn');
     btn.disabled = true;
+    const back = new URL(location.href);
+    back.pathname = '/';
+    for (const key of ['code', 'state', 'provider']) back.searchParams.delete(key);
     const { data, error } = await cloud.auth.signInWithOAuth({
       provider: 'wechat',
-      redirectTo: location.origin
+      redirectTo: back.toString()
     });
     if (error) {
       btn.disabled = false;
