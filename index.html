@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="今日待办" />
+  <meta name="description" content="今日待办：简洁好用的每日任务清单，支持账号登录与 iOS、Android、Mac、Windows 云端实时同步。" />
+  <title>今日待办</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <!-- 加载过渡 -->
+  <div id="splash-view" class="splash-view">
+    <div class="brand-logo splash-logo">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="splash-text">今日待办加载中…</p>
+  </div>
+
+  <!-- 登录视图 -->
+  <main id="login-view" class="auth-shell hidden" aria-live="polite">
+    <section class="auth-card">
+      <div class="brand-row">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">今日待办</h1>
+          <p class="brand-subtitle">专注今天，全平台同步</p>
+        </div>
+      </div>
+
+      <div class="platform-badges" aria-label="支持平台">
+        <span>iOS</span><span>Android</span><span>Mac</span><span>Windows</span>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="phone" role="tab" aria-selected="true">手机号登录</button>
+        <button type="button" class="auth-tab" data-auth-tab="email" role="tab" aria-selected="false">邮箱登录</button>
+      </div>
+
+      <!-- 手机号 OTP -->
+      <form id="phone-form" class="auth-form" novalidate>
+        <label class="field-label" for="phone-input">手机号</label>
+        <div class="phone-field">
+          <span class="phone-prefix">+86</span>
+          <input id="phone-input" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="请输入 11 位手机号" />
+        </div>
+        <p id="phone-error" class="field-error" role="alert"></p>
+
+        <label class="field-label" for="phone-code">验证码</label>
+        <div class="code-row">
+          <input id="phone-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="请输入验证码" />
+          <button id="phone-send-btn" type="button" class="btn btn-secondary btn-code">获取验证码</button>
+        </div>
+
+        <button id="phone-submit-btn" type="submit" class="btn btn-primary btn-block">登录 / 注册</button>
+      </form>
+
+      <!-- 邮箱 OTP -->
+      <form id="email-form" class="auth-form hidden" novalidate>
+        <label class="field-label" for="email-input">邮箱</label>
+        <input id="email-input" type="email" autocomplete="email" placeholder="name@example.com" />
+        <p id="email-error" class="field-error" role="alert"></p>
+
+        <label class="field-label" for="email-code">验证码</label>
+        <div class="code-row">
+          <input id="email-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="请输入验证码" />
+          <button id="email-send-btn" type="button" class="btn btn-secondary btn-code">获取验证码</button>
+        </div>
+
+        <button id="email-submit-btn" type="submit" class="btn btn-primary btn-block">登录 / 注册</button>
+      </form>
+
+      <div class="auth-divider"><span>或使用第三方账号</span></div>
+
+      <button id="wechat-login-btn" type="button" class="btn btn-wechat btn-block">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.7 4C4.9 4 2 6.6 2 9.8c0 1.8.9 3.4 2.5 4.5l-.6 1.9 2.2-1.1c.8.2 1.6.4 2.6.4h.4a5.7 5.7 0 0 1-.2-1.5c0-3 2.9-5.4 6.4-5.4h.4C15.2 5.9 12.3 4 8.7 4zm-2.2 5.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm4.4 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM22 14c0-2.7-2.5-4.8-5.6-4.8S10.8 11.3 10.8 14s2.5 4.8 5.6 4.8c.8 0 1.6-.1 2.2-.3l1.9.9-.5-1.6c1.1-.9 1.9-2.2 1.9-3.8zm-7.5-.7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3.8 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+        微信登录
+      </button>
+
+      <p id="login-error" class="login-error" role="alert"></p>
+      <p class="auth-footnote">同一账号登录手机与电脑，待办事项自动云端同步。未注册的手机号或邮箱验证后自动创建账号。</p>
+    </section>
+  </main>
+
+  <!-- 应用主视图 -->
+  <main id="app-view" class="app-shell hidden">
+    <div class="app-container">
+      <header class="app-header">
+        <div>
+          <p id="today-date" class="today-date"></p>
+          <h1 class="app-title">今日待办</h1>
+        </div>
+        <div class="user-area">
+          <button id="sync-btn" type="button" class="sync-chip" title="立即同步">
+            <span id="sync-dot" class="sync-dot"></span>
+            <span id="sync-label">已同步</span>
+          </button>
+          <div class="user-menu-wrap">
+            <button id="user-menu-btn" type="button" class="avatar-btn" aria-label="账号菜单" aria-expanded="false">我</button>
+            <div id="user-menu" class="user-menu hidden">
+              <p id="user-identity" class="user-identity"></p>
+              <p class="user-menu-tip">多端登录同一账号即可同步</p>
+              <button id="install-btn" type="button" class="menu-item hidden">安装到桌面</button>
+              <button id="logout-btn" type="button" class="menu-item danger">退出登录</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 剩余统计卡片 -->
+      <section class="summary-card" aria-label="剩余任务统计">
+        <div class="summary-top">
+          <div>
+            <div class="remaining-row">
+              <span id="remaining-count" class="remaining-count">0</span>
+              <span class="remaining-unit">件待完成</span>
+            </div>
+            <p id="summary-hint" class="summary-hint">添加一件今天想完成的事吧</p>
+          </div>
+          <div class="progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="64" height="64">
+              <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+              <circle id="ring-fg" class="ring-fg" cx="22" cy="22" r="18"></circle>
+            </svg>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      </section>
+
+      <!-- 新增任务 -->
+      <form id="add-form" class="add-card" novalidate>
+        <span class="add-plus" aria-hidden="true">+</span>
+        <input id="todo-input" type="text" maxlength="200" placeholder="添加今天要做的事，回车快速添加…" autocomplete="off" enterkeyhint="done" />
+        <button id="add-btn" type="submit" class="btn btn-primary btn-add">添加</button>
+      </form>
+      <p id="input-error" class="input-error" role="alert"></p>
+
+      <!-- 筛选栏 -->
+      <div class="filter-bar" role="tablist" aria-label="任务筛选">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部 <span id="count-all" class="filter-count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">待完成 <span id="count-active" class="filter-count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">已完成 <span id="count-completed" class="filter-count">0</span></button>
+      </div>
+
+      <!-- 列表 -->
+      <section aria-label="待办列表">
+        <ul id="todo-list" class="todo-list"></ul>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <p id="empty-title" class="empty-title">今天还没有待办事项</p>
+          <p id="empty-desc" class="empty-desc">在上方输入任务，开启清爽的一天</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">数据云端存储 · 支持 iOS / Android / Mac / Windows 同步</footer>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="cloud-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

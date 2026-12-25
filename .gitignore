@@ -1,0 +1,10 @@
+node_modules/
+desktop/node_modules/
+desktop/dist/
+dist/
+.DS_Store
+*.log
+.env
+.tmp/
+.workbuddy/
+.wbapp_*.genie
